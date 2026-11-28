@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="vJNFOuJfsPPZK5B7MdWa">
+    <mxGraphModel dx="852" dy="434" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="VPC 10.0.0.0/16" vertex="1">
+          <mxGeometry height="270" width="760" x="60" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="230" width="220" x="90" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="230" width="220" x="560" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="m0I690eKJOIxffB9HVB5-7" edge="1" parent="1" source="ZsWpgSsEgyz22GOE40Xo-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZsWpgSsEgyz22GOE40Xo-10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;" value="Public&amp;nbsp; web-a 10.0.0.0/19" vertex="1">
+          <mxGeometry height="40" width="170" x="110" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d80073;fontColor=#ffffff;strokeColor=#A50040;" value="app-a 10.0.64.0/19" vertex="1">
+          <mxGeometry height="40" width="170" x="110" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;" value="db-a 10.0.128.0/19" vertex="1">
+          <mxGeometry height="40" width="170" x="115" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="m0I690eKJOIxffB9HVB5-8" edge="1" parent="1" source="ZsWpgSsEgyz22GOE40Xo-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZsWpgSsEgyz22GOE40Xo-13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#60a917;fontColor=#ffffff;strokeColor=#2D7600;" value="Public&amp;nbsp; &amp;nbsp;web-b 10.0.32.0/19" vertex="1">
+          <mxGeometry height="40" width="170" x="590" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6a00ff;fontColor=#ffffff;strokeColor=#3700CC;" value="app-b 10.0.96.0/19" vertex="1">
+          <mxGeometry height="40" width="170" x="590" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="ZsWpgSsEgyz22GOE40Xo-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;" value="db-b 10.0.160.0/19" vertex="1">
+          <mxGeometry height="40" width="170" x="590" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="m0I690eKJOIxffB9HVB5-3" edge="1" parent="1" source="m0I690eKJOIxffB9HVB5-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZsWpgSsEgyz22GOE40Xo-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m0I690eKJOIxffB9HVB5-6" edge="1" parent="1" source="m0I690eKJOIxffB9HVB5-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZsWpgSsEgyz22GOE40Xo-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m0I690eKJOIxffB9HVB5-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Internet" vertex="1">
+          <mxGeometry height="80" width="250" x="290" y="10" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
