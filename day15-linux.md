@@ -146,7 +146,6 @@
 
 An Elastic IP also bills if it is attached or left allocated. So a stopped instance does not mean a zero bill.
 
-**Idea to revisit:** $50 on a $100 credit balance may warn too late for a learning account. Consider a lower amount.
 
 **Verify yourself:** whether the budget's cost settings include or exclude credits. A community write-up (AWS Builder Center) says credits can hide spend from a zero-spend budget by default, but I have not confirmed this in the official docs.
 
