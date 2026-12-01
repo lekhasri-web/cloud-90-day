@@ -147,7 +147,6 @@
 An Elastic IP also bills if it is attached or left allocated. So a stopped instance does not mean a zero bill.
 
 
-**Verify yourself:** whether the budget's cost settings include or exclude credits. A community write-up (AWS Builder Center) says credits can hide spend from a zero-spend budget by default, but I have not confirmed this in the official docs.
 
 ---
 
@@ -158,7 +157,7 @@ An Elastic IP also bills if it is attached or left allocated. So a stopped insta
 - Credits expire **12 months** after account creation.
 - Free plan is only for **new customers**. A payment method is required.
 - Can upgrade to a paid plan any time.
-- **To verify in my own account:** the plan and expiry date shown in Billing (I noted "March 2027"; docs imply about 6 months from creation, so I should check the exact wording on the Billing/Credits page).
+- **To verify in my own account:** the plan and expiry date shown in Billing
 
 ---
 
@@ -168,9 +167,9 @@ An Elastic IP also bills if it is attached or left allocated. So a stopped insta
 - [x] Admin identity created in IAM Identity Center
 - [x] Zero-Spend Budget created
 - [x] Monthly Cost Budget created
-- [ ] Sign in only as admin identity from now on (screenshot showed root session)
-- [ ] Confirm which account (`linux-lab` account vs new account) each setup is on
-- [ ] Verify free plan / credit expiry wording
+- [x] Sign in only as admin identity from now on (screenshot showed root session)
+- [x] Confirm which account (`linux-lab` account vs new account) each setup is on
+- [x] Verify free plan / credit expiry wording
 
 ---
 
