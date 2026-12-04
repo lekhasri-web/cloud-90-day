@@ -3,7 +3,7 @@
 **Goal:** write a read-only S3 policy and test it with the CLI and the IAM Policy Simulator.
 **Result:** done. Limited user could list and download from one bucket, upload was denied, simulator matched.
 
-> DRAFT: lines marked **[YOUR WORDS]** are for you to write. Edit everything else so it sounds like you.
+
 
 ---
 
@@ -37,7 +37,7 @@
 }
 ```
 
-**Why two ARNs:** [YOUR WORDS, one sentence: which action acts on the bucket, which on the objects]
+**Why two ARNs:** ListBucket works on the bucket, GetObject allows you to work on files inside your bucket like downloading. but you won't be able to upload a file that requires PutObject permission.
 
 ## Command to IAM action mapping
 
@@ -67,7 +67,7 @@ Note: the simulator takes one resource ARN per test, and `ListBucket` tested aga
 - **Permissions add up:** attaching `AmazonS3FullAccess` directly to the user would turn it from read-only into read-write. Attach to groups only.
 - **Credentials vs permissions:** permissions say what you may do, credentials prove who you are. A user needs both.
 - **`--profile`:** picks which keys sign the command. Without it the CLI uses `default`. Check with `aws sts get-caller-identity`.
-- **Local vs AWS errors:** [YOUR WORDS: how do you tell them apart from the wording?]
+- **Local vs AWS errors:**  For Local errors, CLI complains before sending anything to AWS, mostly about syntax or setup like paramvalidation,invalid choice. For AWS Errors, It will name the AWS error code and often an action or identity like Access denied,Signaturedoesnotmatch.
 
 ## Mistakes page (for spaced recall)
 
