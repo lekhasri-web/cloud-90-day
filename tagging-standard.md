@@ -42,7 +42,7 @@ Every taggable resource I create gets all four tags.
 | Key | Value |
 |---|---|
 | `cloud90:Owner` | (my IAM user name) |
-| `cloud90:Project` | `linux-lab` |
+| `cloud90:Project` | `aws-foundations` |
 | `cloud90:Environment` | `development` |
 | `cloud90:Purpose` | `lab-practice` |
 
