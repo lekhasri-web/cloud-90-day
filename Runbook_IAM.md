@@ -1,7 +1,8 @@
 # Runbook: IAM "Access Denied"
 
 **Applies to:** AWS CLI / SDK / console requests that fail with `AccessDenied` or `UnauthorizedOperation`
-**Last tested:** <date, after you run the commands>
+**Last tested:** Dec 8, 2026
+Environment: Windows PowerShell, AWS CLI v2
 
 ## 1. Symptom
 A request fails with an error like:
@@ -9,6 +10,7 @@ A request fails with an error like:
 ```
 upload failed: .\test.txt to **********/test.txt An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws:iam::*******:user/Lekha is not authorized to perform: s3:PutObject on resource: "***********/test.txt" because no identity-based policy allows the s3:PutObject action
 ```
+In this case the user had no S3 policy at all, so nothing allowed s3:PutObject.
 
 The ending of the message  is the first clue:
 - "no identity-based policy allows the action" → **implicit deny** (nothing grants it)
@@ -19,6 +21,8 @@ The ending of the message  is the first clue:
 2. Check whether it's really AccessDenied. Other errors point elsewhere:
    - `InvalidAccessKeyId` or `SignatureDoesNotMatch` → bad or stale keys (go to step 3.1)
    - `ExpiredToken` → expired temporary credentials (go to step 3.3)
+3. Normal user access keys don't expire on their own. Check whether the key was deleted, deactivated, or belongs to a deleted user.
+
 
 ## 3. Diagnosis (in this order)
 
@@ -26,9 +30,10 @@ The ending of the message  is the first clue:
 ```
 aws sts get-caller-identity --profile <PROFILE>
 aws configure list --profile <PROFILE>
-env | grep AWS_
+Get-ChildItem Env: | Where-Object Name -like "AWS*"
 ```
 - Does the returned ARN match who you expected?
+- Don't trust the profile name. A profile called s3ro can point at a different user's key, so check the ARN that get-caller-identity returns.
 - Environment variables (`AWS_ACCESS_KEY_ID` etc.) can override your profile. If they're set, unset them and retry.
 
 ### 3.2 Does the identity have a policy that allows the action?
@@ -38,7 +43,9 @@ aws iam list-user-policies --user-name <USER>
 aws iam list-groups-for-user --user-name <USER>
 ```
 For a role, use the `list-attached-role-policies` and `list-role-policies` equivalents.
+the denied user often can't read its own policies.
 Read the policy JSON. Check `Action`, `Resource` (bucket vs `bucket/*`) and any `Condition`.
+Read the policy's actual Action list, not just its name. AmazonS3FilesReadOnlyAccess covers S3 Files, not regular buckets.
 
 ### 3.3 Are the credentials temporary, and have they expired?
 If you assumed a role or use session credentials, re-run the assume-role step and retry.
@@ -64,6 +71,7 @@ Change the **smallest** thing that solves it:
 - Wrong identity → switch profile / unset env vars
 - Explicit deny → edit or remove the Deny statement, only if it was a mistake
 - Expired credentials → refresh them
+A denied user can't grant itself permissions. Use an admin identity to attach the policy
 
 ## 5. Verify
 Re-run the **exact command** that failed. Also run `aws sts get-caller-identity` to confirm the identity.
@@ -74,6 +82,10 @@ Re-run the **exact command** that failed. Also run `aws sts get-caller-identity`
 - You still see the error after steps 3.1 to 3.5
 
 Include in the escalation: the full error (with account ID masked), the identity ARN, and the steps you've tried.
+
+## Who changed this ?
+we can check who changed user,policies,deletion,updation any action using Cloud Trail
+CloudTrail → Event history, region us-east-1 for IAM events, filtered by DeleteUser, DeleteAccessKey or AttachUserPolicy
 
 ## 7. Prevent
 - Test new policies with the policy simulator before using them
