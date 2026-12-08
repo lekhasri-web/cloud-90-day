@@ -10,7 +10,7 @@ A request fails with an error like:
 upload failed: .\test.txt to **********/test.txt An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws:iam::*******:user/Lekha is not authorized to perform: s3:PutObject on resource: "***********/test.txt" because no identity-based policy allows the s3:PutObject action
 ```
 
-The ending of the message (`<context>`) is the first clue:
+The ending of the message  is the first clue:
 - "no identity-based policy allows the action" → **implicit deny** (nothing grants it)
 - "with an explicit deny in a ... policy" → **explicit deny** (something blocks it)
 
