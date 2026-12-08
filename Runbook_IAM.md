@@ -7,9 +7,7 @@
 A request fails with an error like:
 
 ```
-An error occurred (AccessDenied) when calling the <Operation> operation:
-User: arn:aws:iam::<ACCOUNT_ID>:user/<USER> is not authorized to perform:
-<service:Action> on resource: <RESOURCE_ARN> because <context>
+upload failed: .\test.txt to **********/test.txt An error occurred (AccessDenied) when calling the PutObject operation: User: arn:aws:iam::*******:user/Lekha is not authorized to perform: s3:PutObject on resource: "***********/test.txt" because no identity-based policy allows the s3:PutObject action
 ```
 
 The ending of the message (`<context>`) is the first clue:
