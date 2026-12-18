@@ -117,15 +117,6 @@ cat /data/test.txt           # data is intact
 - **A volume must be in the same AZ as the instance** to be attached.
 
 ## Cleanup
-I resized an EBS volume from 2 GB to 4 GB and df -hT still showed 2 GB.
-
-The console resize grows the disk, not the file system. lsblk showed 4G, but I had to run xfs_growfs to extend the xfs file system on it.
-
-Today's lab: launched EC2 on Amazon Linux 2023, installed nginx through user data, attached a new EBS volume, formatted and mounted it, took a snapshot, then resized it while the instance was still running.
-
-Also: SSH worked but my nginx page hung in the browser. Port 80 wasn't in the security group.
-
-#AWS #EC2 #EBS #CloudComputing
 
 Order: terminate the instance, delete the extra volume (it is not deleted on termination), delete the snapshot.
 
