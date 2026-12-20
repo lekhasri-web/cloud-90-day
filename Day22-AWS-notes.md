@@ -47,6 +47,7 @@ Lab done on Friday. Notes written Sunday, 20 December 2026.
 - `dnf install -y <package>` (a bare `install` is a different command)
 - Writing to a root-owned folder: `tee` with `sudo`, or `chown`
 - `lsblk` vs `lsblk -f` vs `df -hT`
+- xfs takes the mount point ext4 takes both device and mount point
 
 ## Next
 
