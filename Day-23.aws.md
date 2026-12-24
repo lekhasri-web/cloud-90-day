@@ -33,7 +33,3 @@
 - Stranger opens an object in a default bucket: 403 Access Denied, not 404. 403 = exists but not allowed. 404 = doesn't exist.
 - BlockPublicPolicy (blocks saving) vs RestrictPublicBuckets (limits an existing public bucket). I mixed these up.
 
-## Lab (TODO)
-- Bucket A: website hosting, observe behavior: ___
-- Bucket B: CloudFront + OAC, direct S3 URL result: ___, CloudFront URL result: ___
-- Cleanup done (delete distribution first, then empty and delete bucket): ___
