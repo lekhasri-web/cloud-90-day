@@ -104,8 +104,17 @@ Subnets associated with private application route table:
 <img width="770" height="290" alt="image" src="https://github.com/user-attachments/assets/927236ac-f89c-43c0-bad5-a417b71b4811" />
 
 
+
+
 6. S3 Gateway Endpoint details.
 
  <img width="778" height="376" alt="image" src="https://github.com/user-attachments/assets/cc2e8778-9f99-497b-8d98-ead13c389b3d" />
 
 
+
+7.  NAT Gateways
+
+   | NAT Gateway | NAT Gateway ID | Subnet | Elastic IP (Allocation ID / IP) | State |
+| :--- | :--- | :--- | :--- | :--- |
+|  | `nat-...` | Public AZ-A | `eipalloc-...` / `x.x.x.x` | Available |
+| NAT-B | `nat-...` | Public AZ-B | `eipalloc-...` / `x.x.x.x` | Available |
