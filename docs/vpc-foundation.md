@@ -33,8 +33,8 @@ Without route tables, even if Internet Gateway is there, we cannot access Intern
 | Route table | Route table ID | Subnet associations | Routes |
 | :--- | :--- | :--- | :--- |
 | cloud-project-vpc-rtb-public | `rtb-04c9221c23c8c194f` | cloud-vpc-public-ap-southeast-2b, cloud-vpc-public-ap-southeast-2a | Local + IGW |
-| cloud-vpc-Application-rtb-ap-southeast-2b | `rtb-01addec01802dc339` | cloud-vpc-Application-ap-southeast-2b | Local + vpc endpoint for s3 |
-| cloud-vpc-Application-rtb-ap-southeast-2a | `rtb-0a358a6a7a3164e85` | cloud-vpc-Application-ap-southeast-2a | Local + vpc endpoint for s3 |
+| cloud-vpc-Application-rtb-ap-southeast-2b | `rtb-01addec01802dc339` | cloud-vpc-Application-ap-southeast-2b | Local + vpc endpoint for s3 + NGW-b |
+| cloud-vpc-Application-rtb-ap-southeast-2a | `rtb-0a358a6a7a3164e85` | cloud-vpc-Application-ap-southeast-2a | Local + vpc endpoint for s3 + NGW-a|
 | cloud-vpc-Database-rtb-ap-southeast-2b | `rtb-0643300d0df7de74c` | cloud-vpc-Database-ap-southeast-2b,  | Local |
 | cloud-vpc-Database-rtb-ap-southeast-2a | `rtb-004e6bd21cd3b2ba8` |  cloud-vpc-Database-ap-southeast-2a | Local |
 
