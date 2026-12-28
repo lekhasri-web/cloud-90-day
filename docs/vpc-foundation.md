@@ -159,4 +159,90 @@ Destination log group: /aws/vpc/cloud-project-flow-logs
 Traffic generated: I ran curl -l https://www.google.com then ping -c 4 8.8.8.8 commands. So it generated traffic with all the details Account Id, srcaddr,dstaddr, srcport,dstport, protocol, byte,packets,start,end,action.
 It captures meta data of the packets and traffic not the actual packet content unlike VPC Mirroring.
 
+12. Troubleshooting and failure inspection
+Experiment 4 — Route table troubleshooting
+Scenario: An EC2 instance in Private App AZ-B cannot access the internet, but an instance in AZ-A can.
+Diagnosis process
+Step 1: Check NAT Gateway status
+- Navigate to VPC → NAT Gateways.
+- Verify that NAT Gateway B is in the Available state.
+- Confirm that it is deployed in Public Subnet AZ-B.
+- Verify that it has an Elastic IP associated with it.
+Step 2: Check subnet association
+- Navigate to VPC → Route Tables.
+- Select private-app-az-b-rt.
+- Verify that Private App Subnet AZ-B is associated with it.
+Step 3: Check route table entries
+
+Verify that the route table contains:
+Destination	Target	Expected state
+10.0.0.0/16	local	Active
+0.0.0.0/0	NAT Gateway B	Active
+S3 prefix list	S3 Gateway Endpoint	Active
+The default route must point to NAT Gateway B, not NAT Gateway A.
+
+Step 4: Check public subnet routing
+
+Navigate to the route table associated with Public Subnet AZ-B.
+
+Verify that it contains:
+
+0.0.0.0/0 → Internet Gateway
+
+Without this route, NAT Gateway B cannot reach the internet.
+
+Step 5: Check Security Group
+
+Verify that the EC2 security group permits outbound HTTPS traffic on TCP port 443.
+
+Step 6: Check Network ACL
+
+Since NACLs are stateless, verify that:
+- Outbound traffic to the destination is allowed.
+- Inbound return traffic on the appropriate ephemeral ports is allowed.
+- No explicit deny rule blocks the traffic.
+Step 7: Check DNS resolution
+
+If the instance cannot access websites using domain names, check whether DNS resolution is working.
+
+Test:
+nslookup aws.amazon.com
+
+Step 8: Test connectivity again
+
+From the private EC2 instance:
+curl -I --connect-timeout 10 https://aws.amazon.com
+
+If the request succeeds, outbound internet connectivity has been restored.
+Experiment 3 — NACL failure
+Scenario: Outbound traffic is allowed, but the required inbound return traffic is denied.
+
+Diagnosis:
+1. The private EC2 instance initiates an HTTPS request to a server.
+2. Outbound traffic leaves through the NAT Gateway.
+3. The external server sends a response.
+4. The response needs to reach the instance's ephemeral destination port.
+5. If the inbound NACL blocks that port, the response is discarded.
+6. The connection eventually times out.
+Resolution: Allow the required inbound ephemeral port range in the NACL, while keeping the rules as restrictive as your architecture permits.
+Experiment 1 — NAT Gateway failure
+Scenario: Private App AZ-A loses its default route to NAT Gateway A.
+
+Expected observations:
+- Internet access from the private EC2 instance fails.
+- S3 access can continue through the S3 Gateway Endpoint.
+- Public subnet connectivity is unaffected.
+Resolution: Restore the route:
+
+0.0.0.0/0 → NAT Gateway A
+
+Note: This experiment simulates a missing route, not an actual NAT Gateway outage.
+Experiment 2 — Security Group failure
+Scenario: Outbound HTTPS is removed from the EC2 Security Group.
+
+Expected observations:
+- New outbound HTTPS connections fail.
+- Existing connections may behave differently depending on connection tracking.
+- SSM connectivity may also be affected if its required outbound HTTPS path is blocked.
+Resolution: Restore the required outbound HTTPS rule.
 
