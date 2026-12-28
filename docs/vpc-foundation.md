@@ -116,5 +116,5 @@ Subnets associated with private application route table:
 
    | NAT Gateway | NAT Gateway ID | Subnet | Elastic IP (Allocation ID / IP) | State |
 | :--- | :--- | :--- | :--- | :--- |
-|  | `nat-...` | Public AZ-A | `eipalloc-...` / `x.x.x.x` | Available |
-| NAT-B | `nat-...` | Public AZ-B | `eipalloc-...` / `x.x.x.x` | Available |
+|cloud-project-nat-az-b | `nat-0725998a3de70c511 ` | cloud-vpc-Application-ap-southeast-2b | `eipalloc-03614b3c3c43a94be` / `52.64.53.35` | Available |
+| cloud-project-nat-az-a | `nat-088819e1783aab508 ` | cloud-vpc-Application-ap-southeast-2a | `eipalloc-080714331b19a5928` / `54.66.159.116` | Available |
