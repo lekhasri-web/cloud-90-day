@@ -118,3 +118,45 @@ Subnets associated with private application route table:
 | :--- | :--- | :--- | :--- | :--- |
 |cloud-project-nat-az-b | `nat-0725998a3de70c511 ` | cloud-vpc-Application-ap-southeast-2b | `eipalloc-03614b3c3c43a94be` / `52.64.53.35` | Available |
 | cloud-project-nat-az-a | `nat-088819e1783aab508 ` | cloud-vpc-Application-ap-southeast-2a | `eipalloc-080714331b19a5928` / `54.66.159.116` | Available |
+
+
+8. EC2 Instance:
+Instance name and ID: cloud-project-private-ec2-a, i-02b982c78925ede34
+AMI:ami-0edd0480cb423ddb7
+Instance type: Amazon linux 2023, t3.micro
+Subnet and AZ: cloud-vpc-Application-ap-southeast-2a, ap-southeast-2a
+Private IPv4 address: cloud-vpc-Application-ap-southeast-2a
+Security group : private-ec2-sg
+IAM Role: none
+
+9. Configure Secure EC2 access and test connectivity
+
+created an IAM role cloud-project-ec2-ssm-role with AmazonSSMManagedInstanceCore policy to be able to connect to EC2 instance without any ssh.
+Using session manager, connected with EC2 instance and ran curl -l https://www.google.com which ran successfully.
+
+10.Test S3 Gateway Endpoint 
+S3 bucket name: cloud-project-vpc-test-bucket
+IAM Permission used: IAM role is created to access session manager and S3 bucket for listbucket,putobject, getobject actions. 
+Upload and listing results: test.txt File is uploaded successfully and listbucket result included the file test.txt
+How Traffic S3 through the endpoint: 
+when we run aws s3 ls s3:bucket-name , traffic leaves EC2 instance , then subnet, then route table as we have a route to divert a traffic requesting access for s3 into an VPC end point mentioned in the route table. It is then redirected to VPC endpoint which routed traffic to S3. Even though traffic is routed we still need IAM role permission to access S3 bucket. S3 bucket policy should allows EC2 instance to access our bucket.
+
+11.Security configuration
+Security group Inbound and outbound rules: 
+No rule for inbound request as it is stateful
+outbound rule for https only
+NACL: 
+Inbound and outbound rules are allowed.
+
+SSH is not publicely exposed because if we expose anyone can try to login to our instance which is a security risk.
+
+Stateful means if inbound  is allowed automatically  outbound is also allowed even without mentioning the rule and viceversa.Eg: Security group
+Stateless means if outbound is allowed then inbound should be mentioned explicitly as allowed else it will be rejected. eg: NACL
+
+12.VPC Flow logs: 
+Flow log ID:eni-052de93f7483b09bd-all
+Destination log group: /aws/vpc/cloud-project-flow-logs
+Traffic generated: I ran curl -l https://www.google.com then ping -c 4 8.8.8.8 commands. So it generated traffic with all the details Account Id, srcaddr,dstaddr, srcport,dstport, protocol, byte,packets,start,end,action.
+It captures meta data of the packets and traffic not the actual packet content unlike VPC Mirroring.
+
+
