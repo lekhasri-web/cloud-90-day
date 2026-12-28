@@ -33,8 +33,11 @@ Without route tables, even if Internet Gateway is there, we cannot access Intern
 | Route table | Route table ID | Subnet associations | Routes |
 | :--- | :--- | :--- | :--- |
 | cloud-project-vpc-rtb-public | `rtb-04c9221c23c8c194f` | cloud-vpc-public-ap-southeast-2b, cloud-vpc-public-ap-southeast-2a | Local + IGW |
-| cloud-vpc-Application-rtb-ap-southeast-2b | `rtb-01addec01802dc339` | cloud-vpc-Application-ap-southeast-2b, cloud-vpc-Application-ap-southeast-2a | Local + vpc endpoint for s3 |
-| cloud-vpc-Database-rtb-ap-southeast-2b | `rtb-0643300d0df7de74c` | cloud-vpc-Database-ap-southeast-2b, cloud-vpc-Database-ap-southeast-2a | Local + vpc endpoint for s3|
+| cloud-vpc-Application-rtb-ap-southeast-2b | `rtb-01addec01802dc339` | cloud-vpc-Application-ap-southeast-2b | Local + vpc endpoint for s3 |
+| cloud-vpc-Application-rtb-ap-southeast-2a | `rtb-0a358a6a7a3164e85` | cloud-vpc-Application-ap-southeast-2a | Local + vpc endpoint for s3 |
+| cloud-vpc-Database-rtb-ap-southeast-2b | `rtb-0643300d0df7de74c` | cloud-vpc-Database-ap-southeast-2b,  | Local |
+| cloud-vpc-Database-rtb-ap-southeast-2a | `rtb-004e6bd21cd3b2ba8` |  cloud-vpc-Database-ap-southeast-2a | Local |
+
 
 5. S3 Gateway Endpoint
 Record:
@@ -63,15 +66,43 @@ Capture these five AWS console views:
 subnets associated with public route table:
 <img width="777" height="377" alt="image" src="https://github.com/user-attachments/assets/965b5269-1f51-4319-bdc6-1d571e066257" />
 
-- Data base private route table:
-<img width="956" height="332" alt="image" src="https://github.com/user-attachments/assets/da4c5fe4-0cc4-4756-b926-64e5def813b3" />
-Subnets associated with private database route table:
-<img width="783" height="380" alt="image" src="https://github.com/user-attachments/assets/54476205-7a0e-482c-b29a-f1f61979b22b" />
+- Data base private route table availability zone 2b:
 
-- Application private route table:
-<img width="958" height="336" alt="image" src="https://github.com/user-attachments/assets/1b5901a3-9a2d-405d-bd63-7801c8d98996" />
+<img width="959" height="201" alt="image" src="https://github.com/user-attachments/assets/28f4ebdf-9490-465b-aec6-95feeffd3ed7" />
+
+Subnets associated with private database route table:
+ <img width="772" height="355" alt="image" src="https://github.com/user-attachments/assets/030ace57-e588-4a7f-b826-4eeccaf7829c" />
+
+- Data base private route table availability zone 2a:
+
+
+<img width="955" height="362" alt="image" src="https://github.com/user-attachments/assets/bc231c08-d8d4-4f31-b88c-2ac395bb4c01" />
+
+Subnets associated with private database route table:
+
+<img width="771" height="287" alt="image" src="https://github.com/user-attachments/assets/1a5b1d6d-cab4-4a22-acd5-69463bc6b698" />
+
+
+- Application private route table 2b:
+
+
+ <img width="779" height="289" alt="image" src="https://github.com/user-attachments/assets/b830b4a5-02d8-473c-aecf-cd5a093170d9" />
+
 Subnets associated with private application route table:
-<img width="785" height="377" alt="image" src="https://github.com/user-attachments/assets/13dff4aa-7a93-4f1f-bbaa-d8ee8d66aae7" />
+
+<img width="774" height="269" alt="image" src="https://github.com/user-attachments/assets/620042fd-77dc-47d5-a84b-ce728dfa404a" />
+
+
+- Application private route table 2a:
+
+ <img width="767" height="265" alt="image" src="https://github.com/user-attachments/assets/4c3c109d-c8ac-43ba-934f-d3b52dfa347d" />
+
+- 
+Subnets associated with private application route table:
+
+
+<img width="770" height="290" alt="image" src="https://github.com/user-attachments/assets/927236ac-f89c-43c0-bad5-a417b71b4811" />
+
 
 6. S3 Gateway Endpoint details.
 
