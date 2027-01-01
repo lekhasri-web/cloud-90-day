@@ -1,4 +1,3 @@
-:::writing{variant="document" id="73182" title="Day 4 – AWS Compute: Highly Available and Scalable Web Application"}
 # Day 4 – AWS Compute: Highly Available and Scalable Web Application
 
 ## 1. Objective
@@ -90,61 +89,72 @@ Multiple instances across Availability Zones improve availability and provide ad
 ## 4. Implementation Details
 
 ### 4.1 VPC and Networking
-- VPC Name:
-- IPv4 CIDR:
-- Availability Zones selected:
-- Subnet names and CIDRs:
-- Internet Gateway:
-- Route Table configuration:
+- VPC Name: compute-lab-vpc
+- IPv4 CIDR: 10.0.0.0/16
+- Availability Zones selected: ap-southeast-2a, ap-southeast-2b
+- Subnet names and CIDRs: compute-lab-vpc-subnet-public1-ap-southeast-2a, 10.0.1.0/24, compute-lab-vpc-subnet-public2-ap-southeast-2b, 10.0.2.0/24
+- Internet Gateway:compute-lab-vpc-igw
+- Route Table configuration:compute-lab-vpc-rtb-public
 - Why did I choose this network configuration?
+I choose to create two public subnets because usually our instances which needs to respond to requests sent by the users will be public and for high availability we choose to place our EC2 instances in two availability zones. We enabled internet gateway to connect to the internet. Route tables are configured to route traffic both inside vpc and to the internet. 
 
 ### 4.2 Security Groups
 **ALB Security Group**
-- Inbound rules:
-- Outbound rules:
+- Inbound rules: Allow HTTP from any source of 0.0.0.0/0 IPv4.
+- Outbound rules: Allow all  type of traffic to all destinations.
 
 **EC2 Security Group**
-- Inbound rules:
-- Outbound rules:
+- Inbound rules: Allow HTTP from ALB security group 
+- Outbound rules: Allow all  type of traffic to all destinations.
+
 - Why is EC2 traffic restricted to the ALB Security Group?
+  We do not want to expose our EC2 security groups IPv4 to users. To provide all users a single point of contact which is ALB. It can decide to which instance we can send traffic based on load. If we allow traffic to our EC2 instances, one instance may receive all the traffic while the other instances
+  receive  none. 
 
 ### 4.3 Launch Template
 - Launch Template name:
-- AMI:
-- Instance type:
-- Security Group:
-- User Data configuration:
+- AMI: Amazon Linux 2023
+- Instance type: t3.micro
+- Security Group: compute-lab-ec2-sg
+- User Data configuration: 
+#!/bin/bash
+dnf install -y nginx
+systemctl enable nginx
+systemctl start nginx
+
+echo "Hello from $(hostname)" > /usr/share/nginx/html/index.html
+
 - Other important settings:
 
 ### 4.4 Target Group
-- Target Group name:
-- Target type:
-- Protocol and port:
-- Health check path:
-- Healthy threshold:
-- Unhealthy threshold:
-- Health check result:
+- Target Group name: compute-lab-tg
+- Target type: Instance
+- Protocol and port: HTTP , 80
+- Health check path: /
+- Healthy threshold: 5 consecutive health check successes 
+- Unhealthy threshold: 2 consecutive health check failures
+- Health check result: Healthy
 
 ### 4.5 Application Load Balancer
-- ALB name:
-- Scheme:
-- IP address type:
-- Availability Zones/Subnets selected:
-- Listener configuration:
-- Default forwarding action:
-- ALB DNS name:
+- ALB name: compute-lab-alb
+- Scheme: Internet-facing
+- IP address type: IPv4
+- Availability Zones/Subnets selected: ap-southeast-2a , compute-lab-vpc-subnet-public1-ap-southeast-2a, ap-southeast-2b , compute-lab-vpc-subnet-public2-ap-southeast-2b
+- Listener configuration: HTTP, 80
+- Default forwarding action: Forward to Target group
+- ALB DNS name:compute-lab-alb-555479763.ap-southeast-2.elb.amazonaws.com
 
 ### 4.6 Auto Scaling Group
-- ASG name:
-- Launch Template used:
-- Availability Zones/Subnets:
-- Minimum capacity:
-- Desired capacity:
-- Maximum capacity:
-- Health check type:
-- Health check grace period:
-- Target Group attached:
-- Scaling policy configured:
+- ASG name: compute-lab-asg
+- Launch Template used: compute-lab-template
+- Availability Zones/Subnets: ap-southeast-2a , compute-lab-vpc-subnet-public1-ap-southeast-2a, ap-southeast-2b , compute-lab-vpc-subnet-public2-ap-southeast-2b
+- Minimum capacity: 2
+- Desired capacity: 2
+- Maximum capacity: 4
+- Health check type:  EC2, ELB
+- Health check grace period: 300
+- Target Group attached: compute-lab-tg
+- Scaling policy configured: No
 
 ## 5. Testing and Validation
 
