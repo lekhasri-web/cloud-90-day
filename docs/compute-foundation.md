@@ -86,15 +86,65 @@ Multiple instances across Availability Zones improve availability and provide ad
 
 ## 4. Implementation Details
 
-To be completed after implementation.
+:::writing{variant="document" id="58291" title="Day 4 – Hands-on Implementation Record"}
+## 4. Implementation Details
 
-- VPC and subnet configuration
-- Internet Gateway and route table configuration
-- Security Group configuration
-- Launch Template configuration
-- Target Group and health-check configuration
-- ALB and listener configuration
-- Auto Scaling Group configuration
+### 4.1 VPC and Networking
+- VPC Name:
+- IPv4 CIDR:
+- Availability Zones selected:
+- Subnet names and CIDRs:
+- Internet Gateway:
+- Route Table configuration:
+- Why did I choose this network configuration?
+
+### 4.2 Security Groups
+**ALB Security Group**
+- Inbound rules:
+- Outbound rules:
+
+**EC2 Security Group**
+- Inbound rules:
+- Outbound rules:
+- Why is EC2 traffic restricted to the ALB Security Group?
+
+### 4.3 Launch Template
+- Launch Template name:
+- AMI:
+- Instance type:
+- Security Group:
+- User Data configuration:
+- Other important settings:
+
+### 4.4 Target Group
+- Target Group name:
+- Target type:
+- Protocol and port:
+- Health check path:
+- Healthy threshold:
+- Unhealthy threshold:
+- Health check result:
+
+### 4.5 Application Load Balancer
+- ALB name:
+- Scheme:
+- IP address type:
+- Availability Zones/Subnets selected:
+- Listener configuration:
+- Default forwarding action:
+- ALB DNS name:
+
+### 4.6 Auto Scaling Group
+- ASG name:
+- Launch Template used:
+- Availability Zones/Subnets:
+- Minimum capacity:
+- Desired capacity:
+- Maximum capacity:
+- Health check type:
+- Health check grace period:
+- Target Group attached:
+- Scaling policy configured:
 
 ## 5. Testing and Validation
 
